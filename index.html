@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<title>Fox Music</title>
+<link rel="icon" href="icon.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ENTRANCE / AUTH -->
+<section id="auth">
+  <div class="hero" style="background-image:url(entrance.jpg)"></div>
+  <div class="auth-card">
+    <img src="icon.jpg" class="auth-logo" alt="Fox Music">
+    <h1>Fox <span>Music</span></h1>
+    <p class="muted">Listen • Enjoy • Repeat</p>
+    <div class="seg">
+      <button id="tab-login" class="on">Log in</button>
+      <button id="tab-reg">Register</button>
+    </div>
+    <form id="auth-form" autocomplete="on">
+      <input id="u" placeholder="Username" autocomplete="username" required>
+      <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+      <input id="p2" type="password" placeholder="Confirm password" autocomplete="new-password" hidden>
+      <div id="err" class="err"></div>
+      <button class="btn" id="go">Log in</button>
+    </form>
+    <p class="muted small">No email needed. Just a username and password.</p>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+  <aside id="side">
+    <div class="brand"><img src="icon.jpg" alt=""><b>Fox <span>Music</span></b></div>
+    <nav id="nav">
+      <a data-v="home">🏠 <i>Home</i></a>
+      <a data-v="search">🔍 <i>Search</i></a>
+      <a data-v="library">📚 <i>Your Library</i></a>
+      <a data-v="donate">🧡 <i>Donate</i></a>
+    </nav>
+    <div class="who"><span id="who"></span><button id="logout" class="link">Log out</button></div>
+  </aside>
+
+  <main id="main"></main>
+
+  <footer id="bar">
+    <div class="now">
+      <div id="art" class="art"></div>
+      <div><div id="t-title">Nothing playing</div><div id="t-artist" class="muted small">Pick a song</div></div>
+      <button id="t-like" class="ico" title="Like">♡</button>
+    </div>
+    <div class="ctrl">
+      <div class="btns">
+        <button id="shuf" class="ico" title="Shuffle">🔀</button>
+        <button id="prev" class="ico">⏮</button>
+        <button id="play" class="ico big">▶</button>
+        <button id="next" class="ico">⏭</button>
+        <button id="rep" class="ico" title="Repeat">🔁</button>
+      </div>
+      <div class="seek"><span id="cur">0:00</span><input id="seek" type="range" min="0" max="100" value="0"><span id="dur">0:00</span></div>
+    </div>
+    <div class="vol">🔊 <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+  </footer>
+</div>
+
+<div id="modal" hidden><div class="box" id="modal-box"></div></div>
+<audio id="audio" preload="metadata"></audio>
+
+<script src="auth.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
